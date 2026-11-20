@@ -1,6 +1,21 @@
 # Handover — Eulenpfad (Ordner Lernspiele)
 
 ## Stand
+**2026-11-20, nach LERN_Session49** ([Report](report/LERN_Session49_2026-11-20.md)):
+- **Kern:** unverändert 1.46.0. Kein Spiel geändert.
+- **Beiträge und Rückmeldung (LERN-50):** Ko-fi und Patreon aktiv (Konten aus PruneCopy, KP1 a); Rückmeldung für
+  Erwachsene auf GitHub Discussions (RM1 a); GitHub Sponsors eingereicht und bis zur Freigabe ausgeblendet. Texte für
+  die Profile in [profiltexte_beitraege.md](../profiltexte_beitraege.md).
+- **Aufrufe zählen:** Vorlage BZ1 ([entscheid_besucherzahlen.md](../entscheid_besucherzahlen.md)), offen (LERN-63).
+- **Tests:** Skripte „Keine Fehler.“, Eulenpfad zehner-ergaenzer „Keine Fehler.“; letzter voller Lauf auf `f6aea34`.
+  Gepusht bis `71fcef8`.
+- **Weiter mit:**
+  1. Sponsors einschalten nach der E-Mail von GitHub (`unterstuetzen.js`, `FUNDING.yml`).
+  2. Profiltexte eintragen, BZ1 entscheiden (Patrik).
+  3. Wünsche an den Rahmen ([Liste](bildhoehe_offen.md)), zuerst „Hinweis nach einem Fehler kürzen“.
+  4. Kleine Stufen mit Serien; die übrigen 123 Spiele mit `--schritte` messen.
+  5. Sudokus freigeben (Patrik).
+
 **2026-11-19, nach LERN_Session48** ([Report](report/LERN_Session48_2026-11-19.md)):
 - **Kern:** unverändert 1.46.0.
 - **Zug für alle 175 Spiele (ZU1 a):**
@@ -735,3 +750,4 @@ hart neu laden (Strg+F5). Ohne Server per Doppelklick (README). Ungeprüft: Fire
 | LERN-62 | Angleich der Reihe: Kern, Grundgerüst Lernsteig und Gratwanderung wie Eulenpfad, Fehler, Fachliches, Recherchen, Portal | in Arbeit seit 2026-11-05 (LERN_Session15, Paket B); Kern 1.22.0 in beiden Apps, Kern-Teile durch bis auf die Gruppenleitung | docs/plan_angleich_reihe.md; docs/kern/rahmen.md |
 | LERN-61 | Bemerkung 11: Fahrplan-Rechner Stufe 3 sagt nicht, ob „5 h 35 min“ oder „335 min“ gemeint ist | erledigt 2026-11-06 (LERN_Session16, Bemerkung 11) | docs/eulenpfad/bemerkungen.json |
 | LERN-60 | Hilfsmittel als eigene Spiele (HM1 a): Zwanzigerfeld, Hundertertafel, Punktefeld, Rechenstrich, Folgen-Maschine; Rechenschieber für LERN-47 | in Arbeit seit 2026-11-04 (LERN_Session14, H2 Hundertertafel gebaut, H1, H3–H6 offen) | spielideen/hilfsmittel.md; lernziele/lehrplan_sg_session14.md |
+| LERN-63 | Aufrufe der veröffentlichten Seite zählen (BZ1) | offen (Entscheid Patrik) | docs/entscheid_besucherzahlen.md; hängt an LERN-29 |

@@ -3043,3 +3043,4 @@
   `docs/profiltexte_beitraege.md`.
 - Tests: Skripte „Keine Fehler.“; Eulenpfad zehner-ergaenzer „Keine Fehler.“ (läuft die Prüfung der Beitragslinks mit);
   im Browser Portal, Beitragsseite, Anleitung und Verwaltung als Test-Aufsicht ohne Konsolenfehler.
+- Abschluss: Report `docs/eulenpfad/report/LERN_Session49_2026-11-20.md`, Handover (Stand, LERN-63 Aufrufe zählen).
