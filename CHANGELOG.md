@@ -3048,3 +3048,9 @@
 ## 2026-12-01 — LERN_Session50
 - GitHub Sponsors eingeschaltet (LERN-50), nachdem GitHub das Profil freigegeben hat: `url` in
   `portal/unterstuetzen.js`, `github` in `.github/FUNDING.yml`; Anleitung Beiträge Abschnitt 6, Handover LERN-50.
+- Hinweis nach einem Fehler wird nur gekürzt, wenn die Aufgabe dadurch ins Bild passt (Entscheid HF1 a, LERN-55):
+  `spiel.js` `euleZeile` (`hinweisEinpassen`, `aufgabeUnten`), `stil.css` `--blase-zeilen`; Vorlage mit Messung
+  `docs/entscheid_hinweis_kuerzen.md`. Tipp, Lösung und „Zeit um“ bleiben ganz.
+- Tests: Skripte „Keine Fehler.“; Stichprobe Eulenpfad malkreuz, trenn-schere, plan-leser, uhr-werkstatt, lese-detektiv,
+  zehner-ergaenzer „Keine Fehler.“; Feier „175 Spiele, 6300 Bilder, keine Fehler.“; Messung Handy 375×660 an zwölf
+  Spielen, sechs Stufen, acht Ziehungen: 21 von 510 Hinweisen gekürzt, alle acht Spiele der Vorlage im Bild.

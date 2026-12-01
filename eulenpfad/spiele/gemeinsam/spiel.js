@@ -1726,9 +1726,11 @@ const LS = (() => {
 
   /**
    * Eule mit Sprechblase. kuerzen (in der Runde, Entscheid BH2 a, LERN_Session13): Die Blase zeigt höchstens zwei
-   * Zeilen; ist der Text länger, steht „…“ und ▾ — Antippen zeigt alles, nochmals Antippen klappt zu. Ein Hinweis nach
-   * einem Fehler (art „hinweis“) steht immer ganz. 🗣️ liest immer den ganzen Text. Der Text der Blase bleibt dabei
-   * gleich (nur CSS), damit Vorlesen und Prüfung ihn ganz sehen.
+   * Zeilen; ist der Text länger, steht „…“ und ▾ — Antippen zeigt alles, nochmals Antippen klappt zu. 🗣️ liest immer den
+   * ganzen Text. Der Text der Blase bleibt dabei gleich (nur CSS), damit Vorlesen und Prüfung ihn ganz sehen.
+   * Art „hinweis“ steht ganz. Ein Hinweis nach einem Fehler (sag mit { einpassen: true }, Entscheid HF1 a, LERN_Session50)
+   * wird nur gekürzt, wenn die Aufgabe dadurch wieder ins Bild passt: auf so viele Zeilen, wie passen, mindestens zwei;
+   * hülfe auch das nicht, steht er ganz. Tipp (💡), Lösung und „Zeit um“ stehen immer ganz.
    */
   function euleZeile({ kuerzen = false } = {}) {
     const zeile = el("div", { class: "eule-zeile" });
@@ -1736,6 +1738,27 @@ const LS = (() => {
     const blase = el("div", { class: "blase", "aria-live": "polite" });
     zeile.append(blase);
     const eule = zeile.querySelector(".eule");
+    let einzupassen = false; // steht gerade ein Hinweis nach einem Fehler (HF1 a)?
+    const hinweisEinpassen = () => {
+      const t = blase.firstElementChild;
+      if (!einzupassen || blase.classList.contains("offen") || !t || !blase.isConnected || typeof getComputedStyle !== "function") return;
+      const zeige = n => { // n Zeilen, 0 = ganz
+        blase.classList.toggle("kurz", n > 0);
+        if (n) blase.style.setProperty("--blase-zeilen", n); else blase.style.removeProperty("--blase-zeilen");
+        pruefeLaenge();
+        lesetexteMessen(); // Lesetext und Grafik geben zuerst nach, wie sie es bei der neuen Blase ohnehin tun
+        restMessen();
+      };
+      const passt = () => aufgabeUnten() <= innerHeight + 2;
+      zeige(0);
+      if (passt()) return;
+      const hoehe = parseFloat(getComputedStyle(t).lineHeight) || parseFloat(getComputedStyle(t).fontSize) * 1.35;
+      for (let n = Math.round(t.getBoundingClientRect().height / hoehe) - 1; n >= 2; n--) {
+        zeige(n);
+        if (passt()) return;
+      }
+      zeige(0);
+    };
     const pruefeLaenge = () => {
       const t = blase.firstElementChild; // span.blase-text: gekürzt wird nur der Text, die Blase behält Zipfel und Rand
       const zu = blase.classList.contains("kurz") && !!t && t.scrollHeight > t.clientHeight + 2;
@@ -1752,24 +1775,32 @@ const LS = (() => {
         blase.classList.toggle("kurz", !auf);
         pruefeLaenge();
       });
-      addEventListener("resize", pruefeLaenge);
+      addEventListener("resize", () => { pruefeLaenge(); hinweisEinpassen(); });
     }
     const api = {
       element: zeile,
       blase,
       /** Nur anzeigen, ohne Hüpfen und ohne Vorlesen (wiederhergestellter Auftrag; der war schon vorgelesen). */
       zeige(text) {
+        einzupassen = false;
+        blase.style.removeProperty("--blase-zeilen");
         blase.className = "blase" + (kuerzen ? " kurz" : "");
         if (kuerzen) { blase.replaceChildren(el("span", { class: "blase-text", text })); pruefeLaenge(); setTimeout(pruefeLaenge, 0); }
         else blase.textContent = text;
       },
       beiSag: null, // Vorlesen: hört mit, was die Eule sagt
-      sag(text, art = "") {
+      sag(text, art = "", { einpassen = false } = {}) {
+        einzupassen = kuerzen && einpassen && art === "hinweis";
+        blase.style.removeProperty("--blase-zeilen");
         blase.className = "blase" + (art ? " " + art : "") + (kuerzen && art !== "hinweis" ? " kurz" : "");
         if (kuerzen) {
           blase.replaceChildren(el("span", { class: "blase-text", text }));
           pruefeLaenge(); // gleich, wenn die Blase schon im Bild steht; sonst nach dem Einhängen nochmals
           setTimeout(pruefeLaenge, 0);
+          if (einzupassen) {
+            hinweisEinpassen();
+            setTimeout(hinweisEinpassen, 0); // nach dem, was das Spiel zum Fehler noch zeichnet
+          }
         } else blase.textContent = text;
         eule.classList.remove("huepft");
         void eule.offsetWidth; // Animation neu starten
@@ -1989,8 +2020,8 @@ const LS = (() => {
     feld.scrollTop = stelle;
   }
   /** Macht feld zum Lesetext; das Spiel ruft es, wenn die Aufgabe ganz steht. */
-  // Neu auch, wenn sich die Bühne ändert (wie restHoehe): wächst nach einem Fehler die Sprechblase (der Hinweis steht immer
-  // ganz, BH2 a), schob sie die Antworten bisher unter den Rand — Kakao-Weg s3 bis 21 px (LERN-55, LERN_Session47). Das
+  // Neu auch, wenn sich die Bühne ändert (wie restHoehe): wächst nach einem Fehler die Sprechblase (der Hinweis steht meist
+  // ganz, HF1 a), schob sie die Antworten bisher unter den Rand — Kakao-Weg s3 bis 21 px (LERN-55, LERN_Session47). Das
   // eigene Nachmessen ändert die Bühne höchstens einmal; danach ist die Höhe dieselbe, und es kommt keine Meldung mehr.
   let lesetextBeobachter = null;
   let lesetextLaeuft = false;
@@ -2061,6 +2092,11 @@ const LS = (() => {
         if (!geaendert) break;
       }
     } finally { restLaeuft = false; }
+  }
+  /** Unterer Rand der Aufgabe auf der Seite: Spielfläche ohne die Tipp-Zeile (wie tools/bildhoehe.js, BH1 a; HF1 a). */
+  function aufgabeUnten() {
+    const teile = [...(document.querySelector(".karte")?.children || [])].filter(x => !x.classList.contains("tipp-zeile"));
+    return Math.max(0, ...teile.map(x => x.getBoundingClientRect().bottom)) + scrollY;
   }
   let restBeobachter = null;
   /** Gibt e die Variable --rest-h (siehe oben); das Spiel ruft es, sobald e in der Spielfläche steht. Gibt e zurück. */
@@ -3465,7 +3501,7 @@ const LS = (() => {
           sag: (t, art) => {
             // Was das Spiel beim Stellen sagt, ist sein Auftrag: Er ersetzt bei späteren Aufgaben das Lob der vorigen.
             if (zeichnet) { gesagtBeimZeichnen = true; if (!art) letzterAuftrag = t; }
-            eule.sag(t, art);
+            eule.sag(t, art, { einpassen: true });
           },
           /**
            * fn erst rufen, wenn die Eule fertig ist: Lob der vorigen Aufgabe ausgesprochen, Auftrag vorgelesen
@@ -3637,7 +3673,7 @@ const LS = (() => {
               flaeche.append(el("div", { class: "knopfzeile" }, weiter));
               weiter.focus();
             } else {
-              eule.sag(hinweis || "Fast! Versuch es nochmal.", "hinweis");
+              eule.sag(hinweis || "Fast! Versuch es nochmal.", "hinweis", { einpassen: true });
             }
           },
         };

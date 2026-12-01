@@ -14,8 +14,10 @@ sichtbaren Flächen mit drei Ziehungen keine Aufgabe über dem Rand, nichts seit
 123 Spiele seit der Messung vom Morgen (dort ohne Überlauf).
 
 Wünsche an den Rahmen aus den Behebungen (offen, je ein Entscheid):
-- **Hinweis nach einem Fehler kürzen:** viele Überläufe kamen allein von Hinweisen mit fünf bis zehn Zeilen (Kompass bis
-  212 px). Vorschlag: höchstens drei bis vier Zeilen ganz, der Rest aufklappbar (BH2 a erweitern).
+- **Hinweis nach einem Fehler kürzen:** erledigt 2026-12-01 (LERN_Session50, HF1 a;
+  [Vorlage mit Messung](../entscheid_hinweis_kuerzen.md)): gekürzt wird nur, wenn die Aufgabe dadurch ins Bild passt.
+  Übrig auf dem Handy nach dem ersten Fehler, unabhängig von der Länge des Hinweises: Weather-Report s5 (schon beim Laden
+  46 bis 62 px), Komma-Messband s6 (bis 41 px), Plan-Leser s6 (schon beim Laden bis 75 px).
 - **Schrittwechsel in der Blase:** eine Aufgabe mit mehreren Schritten behält den Fehlerhinweis des vorigen Schritts;
   heute sagt jedes Spiel selbst etwas (EU1 a: Würfel-Zähler, Probe-Stempel, Sachaufgaben-Kompass, Rechentrick-Detektiv).
   Vorschlag eines Agenten: `ctx.schritt()` leert oder kürzt die Blase.

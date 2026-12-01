@@ -544,9 +544,10 @@ button { font-family: inherit; }
 .tipp-zeile .tipp-knopf:disabled { opacity: .45; cursor: default; }
 .tipp-zeile[hidden] { display: none; }
 /* Sprechblase in der Runde höchstens zwei Zeilen; ▾ zeigt, dass mehr da ist (Antippen öffnet) */
-/* Gekürzt wird nur der Text in der Blase (span.blase-text); die Blase behält Zipfel und Innenabstand. */
+/* Gekürzt wird nur der Text in der Blase (span.blase-text); die Blase behält Zipfel und Innenabstand.
+   --blase-zeilen setzt spiel.js für einen Hinweis nach einem Fehler, der nicht ganz passt (HF1 a). */
 .blase.kurz { min-height: 0; }
-.blase.kurz .blase-text { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.blase.kurz .blase-text { display: -webkit-box; -webkit-line-clamp: var(--blase-zeilen, 2); -webkit-box-orient: vertical; overflow: hidden; }
 .blase.gekuerzt, .blase.offen { cursor: pointer; padding-right: 28px; }
 .blase.gekuerzt::after, .blase.offen::after { content: "▾"; position: absolute; right: 10px; bottom: 6px; font-size: 14px; color: var(--blase-mehr); }
 .blase.offen::after { content: "▴"; }

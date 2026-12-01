@@ -1095,7 +1095,11 @@ Entscheid BH1 a (LERN_Session13): Die ganze Aufgabe soll ohne Scrollen ins Bild 
   zurückgestellt.
 - **Sprechblase und Tipp** (Entscheide BH2 a, BH2-T a; ersetzen den Ort aus T1 a): In der Runde zeigt die Blase
   höchstens zwei Zeilen (`span.blase-text`); ist der Text länger, steht „…“ und ▾, Antippen klappt auf und zu. Ein
-  Hinweis nach einem Fehler steht immer ganz, 🗣️ liest immer alles. 💡 steht beim Antwortbereich ohne eigene Zeile:
+  Hinweis nach einem Fehler (`ctx.falsch`, `ctx.sag(text, "hinweis")`; Entscheid HF1 a, LERN_Session50) steht ganz,
+  solange die Aufgabe im Bild bleibt. Ragte sie dadurch über den Rand, zeigt die Blase so viele Zeilen, wie passen,
+  mindestens zwei (`--blase-zeilen`), dazu „…“ und ▾; Grafik (`LS.restHoehe`) und Lesetext geben vorher nach. Passt die
+  Aufgabe auch mit zwei Zeilen nicht, steht er ganz. Tipp, Lösung und „Zeit um“ stehen immer ganz. 🗣️ liest immer
+  alles. 💡 steht beim Antwortbereich ohne eigene Zeile:
   mit Zifferntastatur als Taste in ihrer untersten Reihe (mit Dezimaltaste wird OK schmaler), sonst rund und rechts in
   der letzten Zeile `auftrag` oder `frage` direkt in der Spielfläche (der Text fliesst herum), fehlen beide, rechts oben
   in der Spielfläche. Steht die Frage in einer eigenen Hülle, nennt das Spiel die Zeile mit dem Attribut
