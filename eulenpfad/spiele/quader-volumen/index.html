@@ -566,7 +566,7 @@ function tippfeld(ctx, qv, { einheit = "", dezimal = false, maxStellen = 5, loes
       if (ctx.vorbei()) return;
       const r = pruefe(w);
       if (r === true) { tasten.gesperrt = true; anzeige.classList.add("richtig"); ctx.richtig(typeof lob === "function" ? lob() : lob); return; }
-      if (r === "weiter") { LS.ton("tipp"); tasten.leeren(); return; }
+      if (r === "weiter") { LS.ton("tipp"); tasten.leeren(); ctx.teilGeschafft(); return; } // SW1 a
       anzeige.classList.add("falsch");
       ctx.falsch(r, loesung);
       if (ctx.vorbei()) tasten.gesperrt = true;

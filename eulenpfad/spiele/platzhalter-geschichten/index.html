@@ -572,6 +572,7 @@ function lueckenLoesen(ctx, a, pg) {
 
   const beginne = (art, text) => {
     nr++;
+    if (nr > 1) ctx.teilGeschafft(); // SW1 a
     schritt.textContent = gesamt > 1 ? `Schritt ${nr} von ${gesamt}: ${SCHRITT_NAME[art]}` : "";
     auftrag.textContent = text;
     bereich.textContent = "";

@@ -396,6 +396,7 @@ LS.spiel({
     const STEMPEL = { stimmt: { bild: "✔", text: "stimmt", klasse: "stimmt" }, "nicht sicher": { bild: "❔", text: "nicht sicher", klasse: "unsicher" },
       falsch: { bild: "✘", text: "falsch", klasse: "nein" } };
     const stempeln = (hinweis) => {
+      ctx.teilGeschafft(); // SW1 a
       ort.append(el("div", { class: "frage", text: "Jetzt stempeln:" }));
       const mitUnsicher = x.art === "endziffer";
       knoepfe(ctx, ort, {

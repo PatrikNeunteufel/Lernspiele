@@ -719,6 +719,7 @@ function zeigeSchluessel(ctx, a) {
         ctx.richtig(`Richtig bestimmt: ${a.ziel}. ${ziel.merke}`);
         return;
       }
+      ctx.teilGeschafft(); // SW1 a
       zeige();
     });
     knoepfe.append(k);

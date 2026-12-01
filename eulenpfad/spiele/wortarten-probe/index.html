@@ -283,6 +283,7 @@ LS.spiel({
 
     // Schritt 3 (Königsstufe, nur Partikeln): Präposition, Konjunktion oder andere Partikel?
     const schrittPartikel = () => {
+      ctx.teilGeschafft(); // SW1 a
       schritt.textContent = "3. Welche Partikel?";
       frage.textContent = `Welche Partikel ist ${name} hier?`;
       wahl.textContent = "";
@@ -298,6 +299,7 @@ LS.spiel({
 
     // Schritt 2: Welche Wortart zeigt die Probe?
     const schrittWortart = () => {
+      ctx.teilGeschafft(); // SW1 a
       schritt.textContent = "2. Was zeigt die Probe?";
       frage.textContent = `Welche Wortart ist ${name} hier?`;
       wahl.textContent = "";

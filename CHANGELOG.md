@@ -3060,3 +3060,16 @@
   Beschreibungen 15 px.
 - Tests: Skripte „Keine Fehler.“; Eulenpfad plan-leser, komma-messband, weather-report „Keine Fehler.“; Messung mit
   `--schritte` auf vier sichtbaren Flächen: die Aufgabe ragt bei keinem der drei über den Rand, seitlich nichts.
+- Schrittwechsel in der Blase (Entscheid SW1 a): `ctx.teilGeschafft(satz)` ersetzt beim Wechsel zur nächsten Frage einen
+  stehenden Fehlerhinweis durch „Genau! Weiter geht’s.“; eingebaut in Probe-Stempel (rechenprobe), Morphem-Schere
+  (morphem-schere), Pflanzen-Bestimmer (pflanzen-bestimmer), Weather-Report (weather-report), Korrektur-Stift
+  (korrektur-stift), Hör-Reporter (hoer-reporter), Hör-Geschichte (hoer-geschichte), Wortarten-Probe (wortarten-probe),
+  platzhalter-geschichten, Gefühle-Radar (gefuehle-radar), Geschichten-Ordner (geschichten-ordner), Quader-Volumen
+  (quader-volumen), Gattungs-Kenner (gattungs-kenner), Figuren-Spiegel (figuren-spiegel) und Verben-Fächer
+  (verben-faecher, erst von der neuen Prüfung gefunden). `pruefe_spiele.js` meldet
+  „Schrittwechsel“. Vorlage mit Messung `docs/entscheid_schrittwechsel_blase.md`; rahmen.md 4.2 und 8.
+- Tests: Skripte „Keine Fehler.“; Eulenpfad die 15 Spiele, bruch-rechteck und zeitreise-verben, fehler-lupe, wuerfel-zaehler,
+  sachaufgaben-kompass, rechentrick-detektiv, kiosk-kasse, stimmt-immer „Keine Fehler.“; Gegenprobe ohne den Baustein 50
+  Funde „Schrittwechsel“ in allen 15 Spielen; gekürzter Lauf über alle 175 Spiele (eine Runde, zehn Generator-Aufgaben,
+  ohne Kind) „6 Fehler.“, alle „Schrittwechsel“: verben-faecher echt, bruch-rechteck Fehlalarm der Prüfung (Eingabefeld in
+  der Frage, jetzt ausgenommen), beide danach sauber. Messung der 14 Spiele: neue Frage mit altem Hinweis 44 Seiten → 0.

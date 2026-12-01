@@ -267,6 +267,7 @@ function schneiden(ctx, a, p) {
 
 function stammZeigen(ctx, a, p, loesung) {
   const f = ctx.flaeche;
+  ctx.teilGeschafft(); // SW1 a
   const frage = el("div", { class: "frage", html: "Gut geschnitten! <b>Welcher Teil ist der Stamm?</b>" });
   let fertig = false;
   const box = teileEl(a, true, (i, k) => {
@@ -312,6 +313,7 @@ function eaAufgabe(ctx, a, p) {
     // BH3 a: Die Schreibweise steht jetzt grün im Wort; erste Frage und ihre Knöpfe machen der Begründung Platz
     frage1.remove();
     wahl1.remove();
+    ctx.teilGeschafft(); // SW1 a
     f.append(el("div", { class: "frage", html: "<b>Woher weisst du das?</b> Welches Wort ist verwandt?" }));
     knoepfe(ctx, a.gruende, a.verwandt || KEIN, "wort", p.knapp ? "Welches Wort hat denselben Stamm?" : "Das verwandte Wort hat denselben Stamm und dieselbe Bedeutung, nur mit a oder au. Gibt es kein solches Wort, bleibt es beim e.", loesung, () => ctx.richtig(`Richtig: ${loesung}`));
   });

@@ -418,6 +418,7 @@ LS.spiel({
 
     function oeffne(w, knopf) {
       if (offen) offen.knopf.classList.remove("gefunden");
+      if (offen?.w !== w) ctx.teilGeschafft(); // SW1 a: neue Frage „Wie schreibt man …?“
       offen = { w, knopf };
       knopf.classList.add("gefunden");
       LS.ton("tipp");

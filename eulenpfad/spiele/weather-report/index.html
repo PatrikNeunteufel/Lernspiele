@@ -474,7 +474,7 @@ function zweiFragen(ctx, a) {
           k.classList.add("richtig");
           box.classList.add("fertig");
           LS.ton("tipp");
-          if (i === 0) zeige(1);
+          if (i === 0) { ctx.teilGeschafft(); zeige(1); } // SW1 a
           else { fertig = true; transkript(ctx.flaeche, a.sprich)(); ctx.richtig(waehle(["Great!", "Well done!", "Brilliant!"])); }
           return;
         }

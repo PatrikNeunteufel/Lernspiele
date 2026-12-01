@@ -176,6 +176,7 @@ LS.spiel({
 | `ctx.uhrWarten()` | Uhr und Zeitmessung beginnen erst, wenn die zurückgegebene Funktion gerufen wird: Jetzt kann das Kind antworten. Beim Zeichnen rufen. Für eine Stimme, die gleich vorspricht: `LS.sprich(text, sprache, "", ctx.uhrWarten())` (die Uhr startet, wenn die Stimme fertig ist, ohne Stimme sofort). `LS.losGehts` nutzt es selbst. **Regel** (F1 a, F2 a): Die Uhr läuft nie, solange das Kind nur warten kann — „▶ Los!“, 3-2-1, Zeigen, Vorspielen. |
 | `ctx.losKnopf` | Für `LS.losGehts`: „▶ Los!“ mit 3-2-1 (erste Aufgabe, nach einer Aufgabe mit Fehler oder Zeit um, im Mix) oder nur kurz 👀 (LERN-38). |
 | `ctx.sag(text, art?)` | Die Eule spricht (`art`: `"gut"` oder `"hinweis"`). |
+| `ctx.teilGeschafft(satz?)` | Die Aufgabe geht mit einer neuen Frage weiter (Entscheid SW1 a, LERN_Session50). Steht noch ein Hinweis nach einem Fehler in der Blase, sagt die Eule den Satz, ohne Angabe „Genau! Weiter geht’s.“; ohne stehenden Hinweis nur einen angegebenen Satz. Beim Wechsel rufen; `pruefe_spiele.js` meldet „Schrittwechsel“, wenn der alte Hinweis bei der neuen Frage noch steht. |
 
 **Wiederholungen** (Vorgabe Patrik 2026-10-31, verschärft LERN_Session11): Eine Aufgabe kommt erst wieder, wenn alle
 verschiedenen Aufgaben der Stufe einmal dran waren — auch über Runden und Serien hinweg (RA5 a). Der Rahmen merkt sich
@@ -528,7 +529,9 @@ Vorgabe Patrik 2026-10-31.
   davor. Bleibt eine Aufgabe ohne Zug stehen, ist das ein Fehler „Zug“ (`ZUG_PFLICHT`, seit LERN_Session48 alle 175
   Spiele mit Zügen): Ein neues Spiel oder eine neue Aufgabenart braucht ihren Zug (Abschnitt 4.2 `ctx.testZug`,
   4.3 `opt.erwartet`). Die Grenze der Züge je Aufgabe ist das Dreifache von `ctx.schritte`, mindestens 80 (die erste
-  Aufgabe 300). Die Übersicht am Ende nennt die ganz durchgespielten Stufen und die Spiele ohne Zug;
+  Aufgabe 300). Die Übersicht am Ende nennt die ganz durchgespielten Stufen und die Spiele ohne Zug. Wechselt dabei der
+  Text einer `.frage` oder eines `.auftrag` (ohne antippbare Teile, `.feld`, `.eingabe`, `.anzeige`) nach einem richtigen Handgriff und steht noch der Hinweis von vorher, ist das
+  ein Fehler „Schrittwechsel“ (SW1 a, `ctx.teilGeschafft`);
 - kein NaN, undefined oder null im sichtbaren Text;
 - die Generatoren mit `pruefeAufgabe`;
 - Hinweise, die die Lösung verraten;

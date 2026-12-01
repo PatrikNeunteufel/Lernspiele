@@ -138,6 +138,14 @@ const TREIBER = `
   // Geführt (ZP1 a): welche Aufgabe gerade steht, welche gelöst ist, für welche der falsche Handgriff schon kam
   // Die erste Aufgabe (Nummer 0) steht schon, bevor der Treiber den Haken setzt
   // (ihre Handgriffe kennt er darum nicht: Grenze der Züge dort grosszügig)
+  // SW1 a (LERN_Session50): Wechselt in einer Aufgabe die Frage, darf der Hinweis zum vorigen Schritt nicht stehen bleiben
+  // (ctx.teilGeschafft). Frage = Text aller .frage und .auftrag der Spielfläche, ohne antippbare Teile und Eingabefelder
+  // (dort stehen Eingaben des Kindes, etwa der Bruch in Bruch-Rechteck).
+  let altHinweis = "";
+  const ohneEingabe = (e) => e.nodeType === 3 ? e.data : klickbar(e) || ["feld", "eingabe", "anzeige"].some(c => e.classList.contains(c)) ? " " : e.childNodes.map(ohneEingabe).join(" ");
+  const fragenText = () => (flaecheJetzt || buehne).querySelectorAll("*")
+    .filter(x => x.classList.contains("frage") || x.classList.contains("auftrag")).map(x => ohneEingabe(x).replace(/ +/g, " ").trim()).join(" | ");
+  const hinweisJetzt = () => { const b = buehne.querySelector(".blase"); return b && b.classList.contains("hinweis") ? b.textContent : ""; };
   let gestelltNr = 0, richtigNr = -1, falschFuer = -1, zuegeJe = 0, wartenJe = 0, flaecheJetzt = null, zugGrenze = 300;
   LS.pruefung.haken = (art, a) => {
     // Grenze der Züge je Aufgabe: dreimal die Handgriffe, die das Spiel nennt (ctx.schritte), mindestens 80
@@ -290,10 +298,13 @@ const TREIBER = `
       // ZW1 a: „warte“ ist kein Handgriff. Wartet der falsche Zug, später nochmals fragen und inzwischen den richtigen
       // versuchen (nur der tippt etwa „▶ Los!“); höchstens 30 s Wartezeit je Aufgabe.
       let getan = false;
+      let warFalsch = false;
+      const nrVorher = gestelltNr, frageVorher = fragenText();
+      altHinweis = hinweisJetzt();
       if (falschFuer !== gestelltNr && richtigNr !== gestelltNr) {
         const f = LS.pruefung.zug(false);
         if (f !== "warte") falschFuer = gestelltNr;
-        getan = f === true;
+        getan = warFalsch = f === true;
       }
       if (!getan && richtigNr !== gestelltNr) getan = LS.pruefung.zug(true);
       if (getan === "warte") {
@@ -305,6 +316,8 @@ const TREIBER = `
       if (getan) {
         klicks++;
         if (++zuegeJe > zugGrenze) { melde("Zug", "Aufgabe " + (gestelltNr + 1) + " nach " + zugGrenze + " Zügen nicht gelöst — ein Zug bewirkt nichts?", "zug-endlos"); break; }
+        if (!warFalsch && altHinweis && gestelltNr === nrVorher && richtigNr !== gestelltNr && hinweisJetzt() === altHinweis && fragenText() !== frageVorher)
+          melde("Schrittwechsel", "neue Frage, in der Blase steht noch der Hinweis zum vorigen Schritt (ctx.teilGeschafft fehlt): «" + altHinweis.slice(0, 60) + "»", "schrittwechsel");
         __uhr.weiter(2000);
         pruefeText("nach einem Zug");
         const jetzt = buehne.textContent;

@@ -368,6 +368,7 @@ function faecher(ctx, a, p) {
 
 function satzBauen(ctx, a, p, luecken, loesung) {
   const f = ctx.flaeche;
+  ctx.teilGeschafft(); // SW1 a
   f.append(el("div", { class: "frage", html: "Jetzt den Satz: <b>Welche Karte beantwortet die Frage?</b>" }));
   if (p.zeit) f.append(el("div", { class: "vf-zeit", text: `Der Satz steht im ${ZEITEN[a.zeit]}.` }));
   const satz = el("div", { class: "satz", "aria-label": "Satz mit Lücken" });

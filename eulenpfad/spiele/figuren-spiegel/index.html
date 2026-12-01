@@ -292,6 +292,7 @@ LS.spiel({
             const li = el("li", { text: `✓ ${f.frage} — ${f.richtig}` });
             li.addEventListener("click", () => li.classList.toggle("offen")); // BH3 a: auf dem Handy eine Zeile, Antippen zeigt sie ganz
             erledigt.append(li);
+            ctx.teilGeschafft(); // SW1 a
             stelle();
             LS.lesetext(szene); // die Liste der gelösten Fragen wächst: Höhe der Szene neu rechnen
             return;

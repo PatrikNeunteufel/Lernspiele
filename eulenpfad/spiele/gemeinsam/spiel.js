@@ -1788,6 +1788,8 @@ const LS = (() => {
         if (kuerzen) { blase.replaceChildren(el("span", { class: "blase-text", text })); pruefeLaenge(); setTimeout(pruefeLaenge, 0); }
         else blase.textContent = text;
       },
+      /** Steht ein Hinweis nach einem Fehler in der Blase (HF1 a, SW1 a)? */
+      get fehlerHinweis() { return einzupassen; },
       beiSag: null, // Vorlesen: hört mit, was die Eule sagt
       sag(text, art = "", { einpassen = false } = {}) {
         einzupassen = kuerzen && einpassen && art === "hinweis";
@@ -3502,6 +3504,15 @@ const LS = (() => {
             // Was das Spiel beim Stellen sagt, ist sein Auftrag: Er ersetzt bei späteren Aufgaben das Lob der vorigen.
             if (zeichnet) { gesagtBeimZeichnen = true; if (!art) letzterAuftrag = t; }
             eule.sag(t, art, { einpassen: true });
+          },
+          /**
+           * Die Aufgabe geht mit einer neuen Frage weiter (Entscheid SW1 a, LERN_Session50): Steht noch ein Hinweis nach
+           * einem Fehler in der Blase, sagt die Eule den Satz (sonst gälte er scheinbar der neuen Frage), ohne Angabe
+           * „Genau! Weiter geht’s.“; ohne stehenden Hinweis nur einen angegebenen Satz.
+           */
+          teilGeschafft(satz = "") {
+            if (erledigt) return;
+            if (satz || eule.fehlerHinweis) eule.sag(satz || "Genau! Weiter geht’s.", "gut");
           },
           /**
            * fn erst rufen, wenn die Eule fertig ist: Lob der vorigen Aufgabe ausgesprochen, Auftrag vorgelesen

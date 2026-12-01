@@ -281,6 +281,7 @@ const SPIEL = {
             li.addEventListener("click", () => li.classList.toggle("offen")); // BH3 a: auf dem Handy eine Zeile, Antippen zeigt sie ganz
             erledigt.append(li);
             nrFrage++;
+            ctx.teilGeschafft(); // SW1 a
             zeigeFrage();
             return;
           }

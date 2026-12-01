@@ -399,6 +399,7 @@ function zeichneMaerchenFrage(ctx, a) {
       : "Schau auf den Anfang: Beginnt er wie eine alte Geschichte? Gibt es Zauber oder Figuren, die es in Wirklichkeit nicht gibt?"),
     dann: () => {
       if (!ja) return ctx.richtig("Richtig erkannt!");
+      ctx.teilGeschafft(); // SW1 a
       frage.textContent = `Wie ist ${a.figur[0]} in diesem Märchen?`;
       wahl.remove();
       LS.auswahl(ctx, { optionen: mische(["gut", "boese"]), richtig: a.figur[1], inhalt: w => GUT_BOESE[w], loesung, breite: 150, bildLinks: "eng",
@@ -436,6 +437,7 @@ function zeichneMerkmal(ctx, a) {
   wahlSchritt(ctx, wahl, {
     optionen: a.optionen, inhalt: gattungInhalt, richtig: t.gattung, hinweis: `Das passt nicht. ${mk.frage}`, loesung,
     dann: () => {
+      ctx.teilGeschafft(); // SW1 a
       schritt.textContent = "2. Merkmal zeigen";
       frage.textContent = reim ? "Welche Zeile reimt sich auf die markierte Zeile?" : `Welche${istVers(t) ? "" : "r"} ${zeilenWort(t)} zeigt das Merkmal „${mk.name}“?`;
       wahl.remove();

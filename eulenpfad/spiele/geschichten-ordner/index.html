@@ -323,6 +323,7 @@ LS.spiel({
           k.classList.add("richtig");
           LS.ton("tipp");
           wahl.remove();
+          ctx.teilGeschafft(); // SW1 a
           schritt.textContent = "2. Ordnen";
           frage.textContent = "Jetzt ordne die vier Sätze: Was passiert zuerst?";
           go.append(el("div", { class: "go-weg", text: satz }));

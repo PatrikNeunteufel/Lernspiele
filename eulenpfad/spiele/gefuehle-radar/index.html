@@ -411,6 +411,7 @@ const ZEICHNE = {
 
     // Schritt 2: Was könnte helfen (oder: was passt jetzt)?
     const schrittHilfe = () => {
+      ctx.teilGeschafft(); // SW1 a
       schritt.textContent = g.positiv ? "2. Was passt jetzt?" : "2. Was hilft jetzt?";
       frage.textContent = g.positiv ? `Was passt jetzt zu ${a.wer}?` : `Was könnte ${a.wer} jetzt helfen?`;
       erledigt.hidden = false;
