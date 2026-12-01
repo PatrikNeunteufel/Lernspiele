@@ -3054,3 +3054,9 @@
 - Tests: Skripte „Keine Fehler.“; Stichprobe Eulenpfad malkreuz, trenn-schere, plan-leser, uhr-werkstatt, lese-detektiv,
   zehner-ergaenzer „Keine Fehler.“; Feier „175 Spiele, 6300 Bilder, keine Fehler.“; Messung Handy 375×660 an zwölf
   Spielen, sechs Stufen, acht Ziehungen: 21 von 510 Hinweisen gekürzt, alle acht Spiele der Vorlage im Bild.
+- Überläufe auf dem Handy 375×660 behoben (LERN-55, BH3 a): Weather-Report (weather-report) s5 Plan enger, s6 von der
+  beantworteten Frage bleibt die richtige Antwort; Komma-Messband (komma-messband) s6 Rechnung, Notizen und Messband
+  enger, dazu „Antwort in Fr..“ → „Fr.“; Plan-Leser (plan-leser) Weg beschreiben: Plan 156 px, Legende ohne Überschrift,
+  Beschreibungen 15 px.
+- Tests: Skripte „Keine Fehler.“; Eulenpfad plan-leser, komma-messband, weather-report „Keine Fehler.“; Messung mit
+  `--schritte` auf vier sichtbaren Flächen: die Aufgabe ragt bei keinem der drei über den Rand, seitlich nichts.

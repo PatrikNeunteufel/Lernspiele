@@ -54,6 +54,25 @@
     .wr-strasse.quer { min-height: 28px; }
     .wr-start { min-height: 36px; }
   }
+  /* Sichtbare Fläche auf dem Handy (375×660): Plan ragte bis 62 px, nach einem Fehler bis 82 px unter den Rand — Bild und
+     Name im Haus nebeneinander, das Haus am Strassenende breiter als die Strasse (Name auf einer Zeile), leere Felder
+     und Strassen niedriger (BH3 a, LERN_Session50) */
+  @media (max-width: 560px) and (max-height: 700px) {
+    .wr-haus { flex-direction: row; gap: 6px; min-height: 40px; margin: 3px 8px; }
+    .wr-haus.ende { margin: 4px -32px 0; z-index: 1; }
+    .wr-leer, .wr-start { min-height: 30px; }
+    .wr-strasse { min-height: 22px; }
+    .wr-strasse.quer { min-height: 24px; }
+    .wr-weg .frage { font-size: 17px; line-height: 1.25; margin: 0; }
+    .wr-weg .wr-de { margin: 0 0 4px; line-height: 1.2; }
+    .wr-weg .wr-plan { margin-bottom: 0; }
+    /* Zwei Fragen (s6): die zweite ragte bis 153 px unter den Rand — von der beantworteten bleiben Frage und richtige
+       Antwort, die Antworten sind niedriger (LERN_Session50) */
+    .wr-schritt { margin-top: 6px; }
+    .wr-schritt .wahl-knopf { min-height: 56px; padding-block: 4px; }
+    .wr-schritt:has(.wahl.fertig) .wahl-knopf:not(.richtig), .wr-schritt:has(.wahl.fertig) .wr-de { display: none; }
+    .wr-schritt .wahl { margin-top: 2px; }
+  }
 </style>
 </head>
 <body>

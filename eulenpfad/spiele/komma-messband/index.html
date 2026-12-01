@@ -35,6 +35,17 @@
   @media (max-width: 560px) {
     div:has(> .ergebnis-zeile) > .tastatur .ok { white-space: nowrap; padding-inline: 2px; font-size: 18px; }
   }
+  /* Sichtbare Fläche auf dem Handy (375×660): mit dem Messband nach einem Fehler ragte das Rechnen mit drei Grössen (s6)
+     bis 41 px unter den Rand (BH3 a, LERN_Session50) */
+  @media (max-width: 560px) and (max-height: 700px) {
+    .familie { font-size: 14px; margin-bottom: 0; }
+    .frage { margin-bottom: 2px; }
+    .rechnung { font-size: 22px; line-height: 1.25; margin: 2px 0 8px; }
+    .km-notizen { margin: -4px 0 6px; gap: 4px 6px; }
+    .messband { margin-bottom: 6px; }
+    .mb-kopf { padding: 1px 2px; }
+    .mb-ziffer { height: 1.3em; line-height: 1.3em; }
+  }
 </style>
 </head>
 <body>
@@ -380,7 +391,7 @@ LS.spiel({
     if (a.art === "rechnen" || a.art === "rechnen3") {
       links = a.terme.map((t, i) => (i ? ` ${t.op} ` : "") + menge(t.q, a.fam, t.e)).join("");
       loesung = `${links} = ${menge(a.q, a.fam, a.ziel)}`;
-      fl.append(el("div", { class: "frage", text: `Rechne. Antwort in ${a.ziel}.` }));
+      fl.append(el("div", { class: "frage", text: `Rechne. Antwort in ${a.ziel.replace(/\.$/, "")}.` }));
       fl.append(el("div", { class: "rechnung", html: `${links} = <span class="gesucht">${zielText}</span>` }));
       // Notizen (NZ1 a): je Summand ein Feld für die Grösse in der Zieleinheit — nach Stufe immer beim Rechnen mit
       // zwei, drei Einheiten (s5, s6); Umwandeln ist ein Schritt und bekommt keine.
