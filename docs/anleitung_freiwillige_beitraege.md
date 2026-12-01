@@ -93,8 +93,8 @@ Beitragsseite verlinkt (Gegenprobe mit einer Probedatei, danach gelöscht).
 
 ## 6. GitHub Sponsors und Rückmeldung (LERN_Session49, Wunsch Patrik)
 
-Eingetragen, **noch nicht aktiv bei GitHub** (Abfrage 20.11.2026: `github.com/sponsors/patrikneunteufel` leitet auf
-das Profil weiter, `…/Lernspiele/discussions` antwortet 404):
+Eingetragen und **aktiv** (Abfrage 01.12.2026: `github.com/sponsors/patrikneunteufel` antwortet 200; Discussions seit
+20.11.2026 eingeschaltet):
 
 - `portal/unterstuetzen.js`: `github` mit `url: "https://github.com/sponsors/patrikneunteufel"`; damit erscheinen
   Portal-Fusszeile, Beitragsseite, Anleitung für Erwachsene und Verwaltung → Einstellungen.
@@ -112,15 +112,13 @@ das Profil weiter, `…/Lernspiele/discussions` antwortet 404):
   20.11.2026: Discussions statt Issues), für Erwachsene an
   denselben Stellen (das Testskript prüft auch diesen Namen). Fehler in einer Aufgabe gehen weiter über „🙋 Melden“.
 
-**Stand 20.11.2026:** Sponsors-Profil mit Stripe eingerichtet und eingereicht; GitHub meldet „pending approval“ und
-schickt eine E-Mail, sobald es freigegeben ist. Bis dahin ist Sponsors **ausgeblendet** (Wunsch Patrik): `github` in
-`portal/unterstuetzen.js` mit `url: ""`, in `.github/FUNDING.yml` auskommentiert. Ko-fi, Patreon und Discussions sind
-eingeschaltet; damit darf gepusht werden. **Nach der Freigabe:** in `unterstuetzen.js` die Adresse aus dem Kommentar bei
-`url` eintragen, in `FUNDING.yml` das `#` vor `github:` entfernen, Link prüfen, pushen.
+**Stand 01.12.2026:** GitHub hat das Sponsors-Profil (eingereicht 20.11.2026) freigegeben; GitHub Sponsors, Ko-fi,
+Patreon und Discussions sind eingeschaltet (`portal/unterstuetzen.js`, `.github/FUNDING.yml`). Die
+QR-Rechnung ist nicht eingetragen.
 
 Texte für die Profile: [profiltexte_beitraege.md](profiltexte_beitraege.md).
 
-**Was Patrik bei GitHub einrichtet** (erledigt bis auf die Freigabe):
+**Was Patrik bei GitHub einrichtet** (Profil freigegeben, Discussions eingeschaltet):
 
 1. Sponsors-Profil: github.com/sponsors/accounts → „Join the waitlist“ bzw. „Get started“ beim persönlichen Konto,
    Profiltext (Abschnitt 5, Schritt 2), Stufen (einmalig und monatlich), Stripe Connect mit Bankkonto in der Schweiz,

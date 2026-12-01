@@ -3044,3 +3044,7 @@
 - Tests: Skripte „Keine Fehler.“; Eulenpfad zehner-ergaenzer „Keine Fehler.“ (läuft die Prüfung der Beitragslinks mit);
   im Browser Portal, Beitragsseite, Anleitung und Verwaltung als Test-Aufsicht ohne Konsolenfehler.
 - Abschluss: Report `docs/eulenpfad/report/LERN_Session49_2026-11-20.md`, Handover (Stand, LERN-63 Aufrufe zählen).
+
+## 2026-12-01 — LERN_Session50
+- GitHub Sponsors eingeschaltet (LERN-50), nachdem GitHub das Profil freigegeben hat: `url` in
+  `portal/unterstuetzen.js`, `github` in `.github/FUNDING.yml`; Anleitung Beiträge Abschnitt 6, Handover LERN-50.
