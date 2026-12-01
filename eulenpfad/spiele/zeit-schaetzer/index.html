@@ -488,7 +488,7 @@ function eingabe(ctx, zs, { soll, einheit, label, loesung, hinweis, maxStellen =
       if (ctx.vorbei()) tasten.gesperrt = true;
     },
   });
-  zs.append(tasten.element);
+  ctx.flaeche.append(tasten.element); // TB1 a
   return tasten;
 }
 

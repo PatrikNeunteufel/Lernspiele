@@ -165,12 +165,11 @@ LS.spiel({
       ctx.flaeche.append(el("div", { class: "rr-notizen" }, el("span", { text: `${x.d}er-Reihe:` }),
         ...labels.map(label => LS.notizFeld({ breite: 5, label }))));
     }
-    const halter = el("div");
-    ctx.flaeche.append(halter, umkehrZeile);
+    ctx.flaeche.append(umkehrZeile);
+    let tastenEl = null; // die Tastatur des Schritts, direkt in der Spielfläche (TB1 a)
 
     // Schritt 1: Ergebnis, Schritt 2: Rest — je eine Tastatur, die in ihr Feld schreibt.
     const schritt = (feld, soll, hinweis, weiter) => {
-      halter.innerHTML = "";
       const tasten = LS.tastatur({
         erwartet: () => soll,
         anzeige: feld, maxStellen: 3,
@@ -181,7 +180,8 @@ LS.spiel({
           if (ctx.flaeche.querySelector(".knopfzeile")) tasten.gesperrt = true;
         },
       });
-      halter.append(tasten.element);
+      if (tastenEl) tastenEl.replaceWith(tasten.element); else ctx.flaeche.append(tasten.element);
+      tastenEl = tasten.element;
     };
 
     schritt(feldQ, x.q,

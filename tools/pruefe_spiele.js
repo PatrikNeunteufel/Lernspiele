@@ -66,6 +66,10 @@ const TREIBER = `
     if (funde.length < 20 && !gemeldet.has(schluessel)) { gemeldet.add(schluessel); funde.push({ art, text }); }
   };
   const pruefeText = (wo) => {
+    // TB1 a (LERN_Session50): Die Zifferntastatur steht direkt in der Spielfläche (Kind der Karte) und höchstens einmal
+    const tastaturen = buehne.querySelectorAll(".tastatur");
+    if (tastaturen.some(x => !x.parentElement?.parentElement?.classList.contains("karte"))) melde("Tastatur", wo + ": nicht direkt in der Spielfläche (ctx.flaeche)", "tastatur-ort");
+    if (tastaturen.length > 1) melde("Tastatur", wo + ": " + tastaturen.length + " Tastaturen zugleich — die des vorigen Schritts wegnehmen", "tastatur-zwei");
     const t = buehne.textContent;
     const e = t.match(${EINZAHL});
     if (e) {

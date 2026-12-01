@@ -1080,8 +1080,9 @@ Entscheid BH1 a (LERN_Session13): Die ganze Aufgabe soll ohne Scrollen ins Bild 
 768×1024, Tablet quer 1024×768, Laptop 1366×768.
 
 - **Rahmen** (`stil.css`, nach dem Handy-Block): (1) Unter 820 px Höhe verdichtet er wie unter 560 px Breite (Eule,
-  Tasten 52 px, Ränder). (2) Breit und quer (ab 900 px, Querformat) steht die Zifferntastatur rechts neben der Aufgabe
-  — nur, wenn sie direkt in der Spielfläche steht (`.karte > div > .tastatur`). (3) Sonst bleibt sie als Leiste unten im
+  Tasten 52 px, Ränder). (2) Breit und quer (ab 900 px, Querformat) steht die Zifferntastatur rechts neben der Aufgabe.
+  Sie steht immer direkt in der Spielfläche (`ctx.flaeche`, Entscheid TB1 a, LERN_Session50); ein Spiel mit Schritten
+  nimmt die des vorigen Schritts weg, `pruefe_spiele.js` meldet „Tastatur“. 💡 zieht mit in die Tastatur um. (3) Sonst bleibt sie als Leiste unten im
   Bild (`position: sticky`), und die Aufgabe scrollt darüber. (4) Unter 700 px Höhe (Entscheid GR1 a, LERN_Session45)
   verdichtet er weiter: Kopfzeile mit 40-px-Knöpfen, Eule 40 px, Blase 15 px, Knöpfe und Tasten 46 px, engere Abstände
   — Ziel ist die sichtbare Fläche im Browser (Handy 375×660, Tablet 768×950 und 1024×690, Laptop 1366×650). Dazu
@@ -1119,8 +1120,7 @@ Entscheid BH1 a (LERN_Session13): Die ganze Aufgabe soll ohne Scrollen ins Bild 
   ändert (`ResizeObserver` auf `.buehne`, `resize`, Schriften geladen); in einem verborgenen Fenster laufen beide erst,
   wenn es sichtbar wird. Umgestellt in LERN_Session45: 34 Spiele (Liste in `bildhoehe_offen.md`). Steht eine `.wahl` in einer Spalte eines
   Rasters, braucht sie `margin-inline: 0` — mit `margin: 0 auto` wird sie so breit wie ihr Mindestinhalt, und die
-  Seite läuft seitlich über (Pflanzen-Bestimmer). Ein Spiel, das die Tastatur in einen
-  eigenen Behälter setzt, bekommt (2) und (3) nicht und ordnet selbst.
+  Seite läuft seitlich über (Pflanzen-Bestimmer).
 - **Untergrenze** (Entscheid H1 a, LERN_Session28): Jede Grösse nach der Bildhöhe (auch nach `var(--rest-h)`) hat eine Untergrenze —
   `max(Mindestmass, min(…, calc(100vh - …)))`, wo der Platz schmal sein kann `max(min(Mindestmass, 100%), …)`, oder
   `min-width`/`min-height` derselben Achse im selben Regelblock. Lieber scrollen als nichts sehen: Ohne sie wurde die

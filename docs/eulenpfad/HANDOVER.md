@@ -1,6 +1,24 @@
 # Handover — Eulenpfad (Ordner Lernspiele)
 
 ## Stand
+**2026-12-01, nach LERN_Session50** ([Report](report/LERN_Session50_2026-12-01.md)):
+- **Kern:** unverändert 1.46.0.
+- **GitHub Sponsors** freigegeben und online (LERN-50).
+- **Wünsche an den Rahmen (LERN-55):**
+  - Hinweis nach einem Fehler nur bei Bedarf gekürzt (HF1 a).
+  - `ctx.teilGeschafft` beim Wechsel der Frage, in 15 Spielen (SW1 a).
+  - Zifferntastatur immer direkt in der Spielfläche (TB1 a).
+  - Überläufe behoben in Weather-Report, Komma-Messband und Plan-Leser.
+- **Tests:**
+  - Skripte „Keine Fehler.“, geänderte Spiele gezielt „Keine Fehler.“;
+  - gekürzter Lauf über alle 175 Spiele vor TB1, seine Funde behoben;
+  - letzter voller Lauf auf `f6aea34`; gepusht bis `9a4a7c1`.
+- **Weiter mit:**
+  1. Push (Patrik), davor Lauf über alle Spiele entscheiden: Das 💡 ist im Rahmen geändert.
+  2. Weitere Wünsche an den Rahmen ([Liste](bildhoehe_offen.md)), zuerst „Erledigtes als eine Zeile“.
+  3. Kleine Stufen mit Serien; die übrigen 123 Spiele mit `--schritte` messen.
+  4. Profiltexte eintragen, BZ1 entscheiden, Sudokus freigeben (Patrik).
+
 **2026-11-20, nach LERN_Session49** ([Report](report/LERN_Session49_2026-11-20.md)):
 - **Kern:** unverändert 1.46.0. Kein Spiel geändert.
 - **Beiträge und Rückmeldung (LERN-50):** Ko-fi und Patreon aktiv (Konten aus PruneCopy, KP1 a); Rückmeldung für
@@ -742,7 +760,7 @@ hart neu laden (Strg+F5). Ohne Server per Doppelklick (README). Ungeprüft: Fire
 | LERN-52 | Zweisprachiges Vorlesen (VL1 a), Pilot Au café | offen | Report LERN_Session11, Plan 4 |
 | LERN-53 | PIN der Aufsicht ohne zweite Aufsicht wiederherstellen (Entscheid PIN1) | erledigt 2026-11-04 (LERN_Session13, PIN1 a, PIN1-R a) | rahmen.md 6 |
 | LERN-54 | Profil für Kinder: Avatar, Wahl gegen Vorgabe, Statistik, Endlos nach Messung (AV1–AV6, ST1, ST2, ZG1, RF1, VR1–VR3, EN1, EN2) | erledigt 2026-11-04 (LERN_Session12) bis auf VR2, VR3 und Ziele der Klasse (mit LERN-48) | docs/eulenpfad/konzept_profil_kind.md; rahmen.md 7, 18 |
-| LERN-55 | Ganze Aufgabe im Bild auf der sichtbaren Fläche (GR1 a); GR1 b (1000 × 500 ohne Vollbild) zurückgestellt | in Arbeit seit 2026-11-04 (LERN_Session13); auch spätere Schritte im Bild (LERN_Session48), Wünsche an den Rahmen offen | bildhoehe_offen.md; rahmen.md 20 |
+| LERN-55 | Ganze Aufgabe im Bild auf der sichtbaren Fläche (GR1 a); GR1 b (1000 × 500 ohne Vollbild) zurückgestellt | in Arbeit seit 2026-11-04 (LERN_Session13); Wünsche an den Rahmen: drei erledigt (LERN_Session50), fünf offen | bildhoehe_offen.md; rahmen.md 20 |
 | LERN-56 | Sudoku-Familie: Bilder-, Zahlen-, Vergleichs-, Käfig-, Gebiets-Sudoku, Sudoku-Duell; Thema Logikrätsel (SU1–SU3 a) | erledigt 2026-11-14 (LERN_Session41, Sudoku-Duell; Spiele neu und ungeprüft) | spielideen/logikraetsel.md; rahmen.md 26; Report LERN_Session13, Plan 2 |
 | LERN-57 | Neunerprobe im Probe-Stempel (PS2 a) mit Rückfrage Patrik: Erklärung, Regeln für 3/6/9, Gruppe für Neugierige | offen (vorzulegen) | Report LERN_Session13, Plan 3 |
 | LERN-58 | Weitere Erfolge: Abzeichen je Thema und für besondere Spiele (Zusatz Patrik zu NZ1) | offen | Report LERN_Session13, Plan 4 |

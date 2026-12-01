@@ -20,9 +20,8 @@ Wünsche an den Rahmen aus den Behebungen (offen, je ein Entscheid):
   zweite Frage (153 px), Komma-Messband s6 (41 px), Plan-Leser s6 „Weg beschreiben“ (123 px; damit keine Ausnahme mehr).
 - **Schrittwechsel in der Blase:** erledigt 2026-12-01 (LERN_Session50, SW1 a;
   [Vorlage mit Messung](../entscheid_schrittwechsel_blase.md)): `ctx.teilGeschafft`, in 15 Spielen eingebaut.
-- **Tastatur rechts daneben für eigene Behälter:** Regel (2) in `stil.css` greift nur bei `.karte > div > .tastatur`;
-  Würfel-Zähler und Rechentrick-Detektiv bauen sie nach. Vorschlag: Klasse `.mit-tastatur` am Behälter (gehört zu
-  Punkt 5 unten, Tastatur-Anordnung für eigene Tastaturen).
+- **Tastatur rechts daneben für eigene Behälter:** erledigt 2026-12-01 (LERN_Session50, TB1 a;
+  [Vorlage mit Messung](../entscheid_tastatur_behaelter.md)): Die Zifferntastatur steht immer direkt in der Spielfläche.
 - **Erledigtes als eine Zeile, Antippen zeigt sie ganz:** Figuren-Spiegel, Hör-Geschichte und Hör-Reporter bauen es je
   selbst.
 - **`--wahl-breite` nur auf dem Handy:** `LS.auswahl` setzt die Breite am Element; Wörter-Brücke und Kulturen-Koffer

@@ -3247,8 +3247,15 @@ const LS = (() => {
         if (ziel.firstChild !== tippZeile) ziel.prepend(tippZeile);
         // Ist die Zeile kürzer als 💡, ragte er unten heraus und machte die Antworten darunter schmaler: Die Zeile
         // umschliesst ihn (nur bei gewöhnlichen Blöcken, damit Flex- und Rasterzeilen des Spiels bleiben, wie sie sind).
-        if (getComputedStyle(ziel).display === "block") ziel.style.display = "flow-root";
+        // Als Klasse, nicht als Stil am Element: Der schlüge das Raster mit der Tastatur rechts (stil.css (2)), wenn sie erst
+        // in einem späteren Schritt in die Fläche kommt (TB1 a, LERN_Session50).
+        if (getComputedStyle(ziel).display === "block") ziel.classList.add("tipp-umschliesst");
       };
+      // Kommt die Tastatur erst in einem späteren Schritt oder wird sie durch eine neue ersetzt, zieht 💡 mit um (TB1 a)
+      if (typeof MutationObserver === "function") new MutationObserver(() => {
+        const t = flaeche.querySelector(".tastatur");
+        if (!tippZeile.hidden && (t ? tippZeile.parentElement !== t : !tippZeile.isConnected)) platziereTipp();
+      }).observe(flaeche, { childList: true });
       buehne.append(punkte, karte);
 
       /** Mix: Ergebnis der letzten Aufgabe melden — oder, vor der ersten, dass das Spiel bereit ist. */
@@ -4038,7 +4045,7 @@ const LS = (() => {
       "stufen", "stufe", "fuer", "stufe-huelle", "stufe-kopf", "stufe-symbol", "stufe-nr", "stufe-name", "sterne-gross", "stufe-info", "stufe-text", "blase-klein", "stil-hand", "hand-rahmen", "raster-luecke", "timer-zeile", "timer-schalter", "nur-symbol", "timer-wort", "option-zeile", "option-schalter", "aufsicht-fest", "avatar", "avatar-ersatz", "avatar-bild", "entwickler-leiste", "entwickler-feld", "zeitleiste", "zeitbalken", "testhilfe",
       "endlos", "endlos-wahl", "schalter-zeile", "schalter-teil", "schalter-hinweis", "rangliste", "ranglisten", "ich",
       "melden", "melde-zeile", "melde-hintergrund", "melde-fenster", "melde-wahl", "melde-zusatz", "melde-meldung",
-      "hilfe-knopf", "vollbild-knopf", "im-vollbild", "hilfe-eigen", "hilfe-liste", "tipp-zeile", "tipp-knopf", "pause-verdeckt", "antworten-warten", "regeln-link",
+      "hilfe-knopf", "vollbild-knopf", "im-vollbild", "hilfe-eigen", "hilfe-liste", "tipp-zeile", "tipp-umschliesst", "tipp-knopf", "pause-verdeckt", "antworten-warten", "regeln-link",
       "stimmen-zeile", "stimme-eintrag", "stimme-meldung", "pruef-zeile", "mit-tasten", "marke-platz", "blase-text", "lesetext", "zw-notiz", "weiter-leiste", "weiter-balken", "weiter-knopf",
       "notizblock", "nb-knopf", "nb-feld", "nb-kopf", "nb-inhalt", "nb-platz"],
     bausteine: ["wahl", "wahl-knopf", "bild", "gezeichnet", "bildkachel", "szenenbild", "pruef-bild", "pruef-text-bild", "pruef-farbe", "pruef-farbfeld", "ablage", "pfeil", "korb-karte", "korb-reihe", "korb-knopf",

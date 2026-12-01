@@ -3073,3 +3073,15 @@
   Funde „Schrittwechsel“ in allen 15 Spielen; gekürzter Lauf über alle 175 Spiele (eine Runde, zehn Generator-Aufgaben,
   ohne Kind) „6 Fehler.“, alle „Schrittwechsel“: verben-faecher echt, bruch-rechteck Fehlalarm der Prüfung (Eingabefeld in
   der Frage, jetzt ausgenommen), beide danach sauber. Messung der 14 Spiele: neue Frage mit altem Hinweis 44 Seiten → 0.
+- Zifferntastatur immer direkt in der Spielfläche (Entscheid TB1 a): umgestellt Platzhalter-Geschichten
+  (platzhalter-geschichten), Rechentrick-Detektiv (rechentrick-detektiv), Rest-Rätsel (rest-raetsel),
+  Sachaufgaben-Kompass (sachaufgaben-kompass), Würfel-Zähler (wuerfel-zaehler), Zeit-Schätzer (zeit-schaetzer); drei
+  Kopien der Rahmenregel im CSS weg. Rahmen: `flow-root` für das schwebende 💡 als Klasse `tipp-umschliesst` (der Stil am
+  Element schlug das Raster), 💡 zieht in eine später erscheinende Tastatur um (in Rest-Rätsel fiel es im zweiten Schritt
+  weg). `pruefe_spiele.js` meldet „Tastatur“ (falscher Ort, zwei zugleich). Überlauf beim Umstellen behoben:
+  Rechentrick-Detektiv 6 px, Würfel-Zähler s3 16 px (Handy). Vorlage `docs/entscheid_tastatur_behaelter.md`.
+- Tests: Skripte „Keine Fehler.“; Eulenpfad die sechs Spiele und geheimschrift-knacker, son-lauscher, rechenprobe,
+  kiosk-kasse, schriftlich-werkstatt, zehner-ergaenzer „Keine Fehler.“; Gegenprobe mit den alten Spielen: „Tastatur“ in
+  allen sechs. Messung mit `--schritte` auf vier sichtbaren Flächen: keine Aufgabe über dem Rand, Tastatur breit immer
+  rechts; Stichprobe des 💡 an zehn weiteren Spielen ohne Überlauf der Aufgabe.
+- Abschluss: Report `docs/eulenpfad/report/LERN_Session50_2026-12-01.md`, Handover (Stand, LERN-55).

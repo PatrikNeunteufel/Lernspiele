@@ -536,6 +536,7 @@ button { font-family: inherit; }
 .tipp-zeile.schwebt { float: right; margin: 0 0 6px 10px; }
 .tipp-zeile.schwebt .tipp-knopf { width: 52px; height: 52px; border: none; border-radius: 50%; background: var(--tipp);
   box-shadow: var(--schatten); font-size: 24px; cursor: pointer; }
+.tipp-umschliesst { display: flow-root; } /* die Zeile, in der 💡 schwebt */
 .tipp-zeile.in-tastatur { display: contents; }
 .tastatur .tipp-zeile .tipp-knopf { background: var(--tipp); box-shadow: 0 5px 0 var(--tipp-boden); font-size: 26px; }
 /* Mit Dezimaltaste ist die unterste Reihe voll: OK wird schmaler, damit 💡 keine neue Reihe braucht */
@@ -1090,8 +1091,8 @@ button.link, a.link {
   .karte { padding: 14px; }
   .kopf { padding: 8px 10px; }
 }
-/* (2) Breit und quer: die Zifferntastatur steht rechts neben der Aufgabe (nur, wenn sie direkt in der Spielfläche
-   steht; sonst bleibt sie, wo das Spiel sie hinsetzt). */
+/* (2) Breit und quer: die Zifferntastatur steht rechts neben der Aufgabe; sie steht immer direkt in der
+   Spielfläche (Entscheid TB1 a, LERN_Session50; pruefe_spiele.js prüft es). */
 @media (min-width: 900px) and (orientation: landscape) {
   .karte > div:has(> .tastatur) { display: grid; grid-template-columns: minmax(0, 1fr) 340px; column-gap: 24px; row-gap: 0; align-items: start; }
   .karte > div:has(> .tastatur) > * { grid-column: 1; }

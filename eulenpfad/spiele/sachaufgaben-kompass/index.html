@@ -1038,7 +1038,8 @@ LS.spiel({
         },
       });
       // Notizen vor der Antwort in derselben Zeile; wo der Platz nicht reicht, brechen sie darüber um
-      bereich.append(el("div", { class: "kompass-antwort" }, ...(notizen ? [notizZeile()] : []), anzeige, einheiten), tasten.element);
+      bereich.append(el("div", { class: "kompass-antwort" }, ...(notizen ? [notizZeile()] : []), anzeige, einheiten));
+      f.append(tasten.element); // TB1 a
       // ZU1 a: nach der Tastatur gemeldet, also zuerst gefragt — richtig = die passende Einheit wählen, solange sie
       // fehlt (danach tippt die Tastatur); falsch = eine unpassende Einheit, solange keine gewählt ist
       ctx.testZug(richtig => {

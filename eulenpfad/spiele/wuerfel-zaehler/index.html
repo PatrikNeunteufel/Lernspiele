@@ -50,12 +50,9 @@
     .wz-wahl .wahl-knopf { padding-inline: 4px; line-height: 1.15; }
     .wz-wahl .wahl-knopf .bild { font-size: 30px; }
   }
-  /* BH3 a: breit und quer die Zifferntastatur rechts neben der Aufgabe wie im Rahmen (stil.css (2)) — sie steht hier in
-     .wz, nicht direkt in der Spielfläche; mit Bauplan (s3) ragte Schritt 2 bei 1024 × 768 bis 77 px unter den Rand */
-  @media (min-width: 900px) and (orientation: landscape) {
-    .wz:has(> .tastatur) { display: grid; grid-template-columns: minmax(0, 1fr) 340px; column-gap: 24px; align-items: start; }
-    .wz:has(> .tastatur) > * { grid-column: 1; }
-    .wz:has(> .tastatur) > .tastatur { grid-column: 2; grid-row: 1 / span 12; margin-top: 0; }
+  /* Schmal: die feste Leiste der Tastatur ohne Innenabstand — mit Bauplan (s3) auf dem Handy sonst 16 px über dem Rand (TB1 a) */
+  @media not ((min-width: 900px) and (orientation: landscape)) {
+    div:has(> .wz) > .tastatur { padding-block: 0; margin-top: 4px; }
   }
   /* Kiste füllen (s5) mit Zifferntastatur: Anzeige niedriger, Tastatur näher — ragte auf dem Handy bis 31 px, auf dem
      Laptop 9 px unter den Rand (LERN-55, LERN_Session46) */
@@ -548,7 +545,7 @@ function zeigeVergleich(ctx, a, wz, p) {
         if (ctx.vorbei()) tasten.gesperrt = true;
       },
     });
-    wz.append(tasten.element);
+    ctx.flaeche.append(tasten.element); // TB1 a
   };
   for (const o of VERGLEICH) {
     const k = el("button", { type: "button", class: "wahl-knopf" }, el("span", { class: "bild", text: NAME[o].bild }), el("span", { text: NAME[o].text }));
@@ -696,7 +693,7 @@ function zeigeKiste(ctx, a, wz, p) {
       if (ctx.vorbei()) tasten.gesperrt = true;
     },
   });
-  wz.append(tasten.element);
+  ctx.flaeche.append(tasten.element); // TB1 a
 }
 
 /** s6: drei Gebäude ordnen, wenigste → meiste. */
